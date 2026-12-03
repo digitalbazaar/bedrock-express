@@ -102,6 +102,12 @@ bedrock.events.on('bedrock-express.configure.routes', app => {
     throw new Error('non-bedrock error.');
   }));
   // eslint-disable-next-line no-unused-vars
+  app.get('/internal-bad-request-error', asyncHandler(async (req, res) => {
+    const err = new Error('Internal request failed.');
+    err.status = 400;
+    throw err;
+  }));
+  // eslint-disable-next-line no-unused-vars
   app.get('/unhandled-error', asyncHandler(async (req, res) => {
     const err = new BedrockError('Not Found.', 'NotFound', {
       public: true
