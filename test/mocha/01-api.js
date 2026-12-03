@@ -93,6 +93,41 @@ describe('configured routes', () => {
     should.exist(err);
     err.status.should.equal(500);
   });
+  it('should return 500 status code for internal errors with status 400',
+    async () => {
+      let res;
+      let err;
+      try {
+        res = await httpClient.get(
+          `${BASE_URL}/internal-bad-request-error`, {agent});
+      } catch(e) {
+        err = e;
+      }
+      should.not.exist(res);
+      should.exist(err);
+      err.status.should.equal(500);
+    });
+
+  it('should return 400 status code for malformed JSON', async () => {
+    let res;
+    let err;
+    try {
+      res = await httpClient.post(`${BASE_URL}/test`, {
+        agent,
+        headers: {
+          'content-type': 'application/json'
+        },
+        body: '{"name":'
+      });
+    } catch(e) {
+      err = e;
+    }
+
+    should.not.exist(res);
+    should.exist(err);
+    err.status.should.equal(400);
+  });
+
   it('should handle "text/html" accept header', async () => {
     let res;
     let err;
