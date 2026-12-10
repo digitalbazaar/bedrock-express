@@ -1,5 +1,10 @@
 # bedrock-express ChangeLog
 
+## 8.8.5 - 2026-12-10
+
+### Fixed
+- Use client HTTP status error code for entity parsing failures.
+
 ## 8.8.4 - 2026-10-27
 
 ### Changed
